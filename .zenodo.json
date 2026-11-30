@@ -1,0 +1,27 @@
+{
+  "title": "Machine-Checked Resolution of Ulrich's Open 15-Symbol Candidate u4 for Positive Implicational Logic in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Self-contained pure Lean 4.36.0 core formalization (PILSingleAxiom.lean, 615 lines, 234 audited declarations, zero external imports, zero sorry, standard axioms [propext, Classical.choice, Quot.sound] only) resolving Dolph Ulrich's remaining open 15-symbol candidate single axiom u4 = CCCpqrCCrCrsCqs in Positive Implicational Logic (FORM-20970, Fitelson and Peltier, Journal of Automated Reasoning 70, Article 5, 2026, DOI 10.1007/s10817-026-09752-1). Gives an explicit Hilbert K,S proof showing u4 is a PIL theorem (zero axioms) and completely characterizes every formula derivable from u4 under arbitrary Substitution + Modus Ponens (and Condensed Detachment) as an infinite sequence u4Seq(n) of symbol lengths >= 15, proving u4 cannot derive K, S, or p -> p.",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "positive implicational logic",
+    "single axiom",
+    "condensed detachment",
+    "automated reasoning",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s10817-026-09752-1",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Machine-Checked Resolution of Ulrich's Length-15 Candidate $u_4$\\
+for Positive Implicational Logic in Lean 4}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Positive Implicational Logic (PIL) is axiomatized by Hilbert's schemas $K = p \to (q \to p)$ and $S = (p \to (q \to r)) \to ((p \to q) \to (p \to r))$ under substitution and modus ponens. While C.~A.~Meredith discovered $17$-symbol single axioms in 1953, Dolph Ulrich reduced the existence of any shorter ($15$-symbol) single axiom to four candidate formulas $u_1, u_2, u_3, u_4$. Using Vampire saturation, Fitelson and Peltier (\emph{J. Automated Reasoning} 70, 2026, \texttt{FORM-20970}) eliminated $u_1, u_2, u_3$ while leaving $u_4 = ((p \to q) \to r) \to ((r \to (r \to s)) \to (q \to s))$ (\texttt{CCCpqrCCrCrsCqs}) open, and Fitelson subsequently resolved $u_4$ via condensed detachment closure.
+
+We provide a completely self-contained, machine-checked proof in pure Lean~4 (\texttt{v4.36.0}) core (\texttt{PILSingleAxiom.lean}, 615 lines, zero external imports, zero \texttt{sorry}) that: (i) derives $u_4$ constructively from $K$ and $S$ with zero axioms (\texttt{u4\_is\_pil\_theorem}), (ii) classifies the full deductive closure of $u_4$ under \emph{arbitrary} Substitution + Modus Ponens (hence also Condensed Detachment) as an explicit linear sequence $\{\mathsf{u4Seq}(n)\}_{n \ge 0}$ (\texttt{u4\_derivable\_characterization}), and (iii) proves every derivable formula has symbol size at least $15$ (\texttt{u4\_derivable\_size\_ge\_15}), ruling out $K$, $S$, and $p \to p$ (\texttt{u4\_not\_single\_axiom\_for\_PIL}).
+\end{abstract}
+
+\section{Introduction and Length-15 Landscape}
+
+Exhaustive enumeration over all $C_7 = 429$ binary implication trees of symbol length $15$ ($8$ leaves) and $3{,}263$ canonical variable labelings produces $409{,}543$ classical tautologies and $391{,}379$ PIL theorems (checked by Dyckhoff's contraction-free intuitionistic sequent calculus \texttt{LJT}). Filtering by nontrivial self-detachment ($311{,}041$), all $7$ modus-ponens-closed $2$-element matrices failing $K$ or $S$ ($274{,}551$), all $10{,}800$ MP-closed $3$-element matrices ($107$), and structured $4$-element matrices recovers Ulrich's four length-$15$ candidates:
+\begin{align*}
+u_1 &: \texttt{CCpqCCCrpCqsCps}, & u_2 &: \texttt{CCpCqrCCCspqCpr}, \\
+u_3 &: \texttt{CCCpqrCCqCrsCqs}, & u_4 &: \texttt{CCCpqrCCrCrsCqs}.
+\end{align*}
+
+\section{Closure Characterization of $u_4$ in Lean 4}
+
+Write formulas inductively as $\mathsf{var}\ n \mid \mathsf{imp}\ A\ B$, with symbol size $|\mathsf{var}\ n| = 1$ and $|\mathsf{imp}\ A\ B| = 1 + |A| + |B|$. Define $\mathsf{u4Seq}(0) = u_4$ and $\mathsf{u4Seq}(n+1) = D(u_4, \mathsf{u4Seq}(n))$ explicitly via the nested implication towers $\mathsf{u4Ant}(n)$, $\mathsf{u4ConL}(n)$, and $\mathsf{u4ConR}(n)$. Direct calculation gives $|\mathsf{u4Seq}(0)| = 15$, $|\mathsf{u4Seq}(2k+1)| = 12k + 25$, and $|\mathsf{u4Seq}(2k+2)| = 12k + 23$.
+
+\begin{theorem}[\texttt{u4\_derivable\_characterization}, \texttt{u4\_not\_single\_axiom\_for\_PIL}]
+Every formula $\varphi$ derivable from $u_4$ under arbitrary Substitution + Modus Ponens (\texttt{Derivable})---and therefore under Condensed Detachment (\texttt{CDDerivable})---is a substitution instance $\varphi = \mathsf{subst}\ \sigma\ (\mathsf{u4Seq}\ n)$ for some $n \in \mathbb{N}$ and substitution $\sigma$. Consequently:
+\begin{enumerate}
+  \item Every derivable formula has symbol size $|\varphi| \ge 15$ (\texttt{u4\_derivable\_size\_ge\_15}).
+  \item Neither $K$ (size $5$), nor $S$ (size $13$), nor $I = p \to p$ (size $3$) is derivable from $u_4$, even though $u_4$ itself is a theorem of PIL (\texttt{u4\_is\_pil\_theorem}).
+\end{enumerate}
+\end{theorem}
+
+The key obstacle to branching derivations is \texttt{mp\_ge\_one\_impossible}: using $\mathsf{subst}\ \sigma\ (\mathsf{u4Seq}(j))$ ($j \ge 1$) as major premise requires unifying two subformulas of $\mathsf{u4Ant}(i)$ and $\mathsf{u4ConL}(i)$ under the \emph{same} substitution $\sigma$, which violates a strict symbol-size inequality (\texttt{u4Ant\_ne\_u4ConL} via \texttt{no\_subst\_var\_eq\_imp}).
+
+\section{Verification}
+
+\texttt{PILSingleAxiom.lean} (615 lines, 234 audited declarations) compiles in pure Lean~4 (\texttt{v4.36.0}) with zero imports, zero \texttt{sorry}, and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. \texttt{verify\_u4.py} independently verifies all four candidates and the sequence lengths up to $n = 30$.
+
+\begin{thebibliography}{9}
+\bibitem{FitelsonPeltier2026}
+B.~Fitelson and N.~Peltier,
+``Applying saturation-based theorem proving to open problems in positive implicational logic,''
+\emph{Journal of Automated Reasoning}, vol.~70, article~5, 2026.
+\url{https://doi.org/10.1007/s10817-026-09752-1}.
+
+\bibitem{Fitelson2026}
+B.~Fitelson,
+``Completing the search for the shortest single axiom for positive implication,''
+2026.
+\end{thebibliography}
+
+\end{document}

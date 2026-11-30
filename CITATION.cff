@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification script, please cite it using these metadata."
+title: "Machine-Checked Resolution of Ulrich's Open 15-Symbol Candidate u4 for Positive Implicational Logic in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/sntntHb/pil-u4-single-axiom-lean4"
+license: "MIT"
+keywords:
+  - "positive implicational logic"
+  - "single axiom"
+  - "condensed detachment"
+  - "Lean 4"
