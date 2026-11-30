@@ -1,5 +1,10 @@
 # Resolution of Ulrich's Open 15-Symbol PIL Candidate `u4` (`FORM-20970`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24696680.svg)](https://doi.org/10.5281/zenodo.24696680)
+
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24696680](https://doi.org/10.5281/zenodo.24696680) ([Record 24696680](https://zenodo.org/records/24696680))
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24696679](https://doi.org/10.5281/zenodo.24696679)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** settling Dolph Ulrich's remaining open 15-symbol candidate **`u4 = CCCpqrCCrCrsCqs`** ($`((p \to q) \to r) \to ((r \to (r \to s)) \to (q \to s))`$) for Positive Implicational Logic (`FORM-20970`, Fitelson & Peltier, *J. Automated Reasoning* 70, Article 5, 2026, DOI `10.1007/s10817-026-09752-1`, together with Fitelson's 2026 follow-up).
 
 ---
