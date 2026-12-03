@@ -1,5 +1,7 @@
 # Resolution of Ulrich's Open 15-Symbol PIL Candidate `u4` (`FORM-20970`)
 
+[![Verify Lean 4](https://github.com/sntntHb/pil-u4-single-axiom-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/pil-u4-single-axiom-lean4/actions/workflows/verify.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24696680.svg)](https://doi.org/10.5281/zenodo.24696680)
 
 - **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24696680](https://doi.org/10.5281/zenodo.24696680) ([Record 24696680](https://zenodo.org/records/24696680))
